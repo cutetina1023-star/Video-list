@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>教學影片清單｜資材業務課 394</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="教學影片">
+<meta name="theme-color" content="#1565C0">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231565C0'/%3E%3Cpath d='M72 58l52 32-52 32z' fill='white'/%3E%3C/svg%3E">
+<style>
+  /* ───────── 主題：標準藍（預設） ───────── */
+  :root{
+    --bg:#F5F7FA; --card:#FFFFFF; --ink:#1F2937; --sub:#6B7280; --line:#E3E8EF;
+    --accent:#1565C0; --action:#2E7D32; --action-ink:#FFFFFF;
+    --hdr-bg:#1565C0; --hdr-ink:#FFFFFF; --hdr-btn:rgba(255,255,255,.16);
+    --hdr-shadow:0 2px 8px rgba(0,0,0,.14); --hdr-tshadow:none;
+    --r-card:12px; --r-chip:999px; --r-thumb:8px; --r-btn:10px; --r-sheet:16px;
+    --bw:1px; --sh-card:none; --fw-title:600; --ls-title:0; --thumb-bg:#DCE3EC;
+  }
+  /* ── 磚紅金幣 ── */
+  body[data-theme="brick"]{
+    --bg:#5C94FC; --card:#FFFDF5; --ink:#201A14; --sub:#6B5B4A; --line:#201A14;
+    --accent:#C84C0C; --action:#FBD000; --action-ink:#201A14;
+    --hdr-bg:repeating-linear-gradient(0deg,#8F3306 0 3px,transparent 3px 28px),
+             repeating-linear-gradient(90deg,#8F3306 0 3px,transparent 3px 46px),#C84C0C;
+    --hdr-ink:#FFFFFF; --hdr-btn:rgba(0,0,0,.26);
+    --hdr-shadow:none; --hdr-tshadow:2px 2px 0 #201A14;
+    --r-card:5px; --r-chip:5px; --r-thumb:3px; --r-btn:5px; --r-sheet:5px;
+    --bw:3px; --sh-card:4px 4px 0 #201A14; --fw-title:800; --ls-title:.5px;
+    --thumb-bg:#7FA9F0;
+  }
+  /* ── 電氣黃 ── */
+  body[data-theme="volt"]{
+    --bg:#FFF9E6; --card:#FFFFFF; --ink:#4A3212; --sub:#8A7350; --line:#6B4A1F;
+    --accent:#E8503A; --action:#F7C815; --action-ink:#4A3212;
+    --hdr-bg:#FFD43B; --hdr-ink:#4A3212; --hdr-btn:rgba(0,0,0,.10);
+    --hdr-shadow:none; --hdr-tshadow:none;
+    --r-card:16px; --r-chip:999px; --r-thumb:12px; --r-btn:999px; --r-sheet:22px;
+    --bw:2.5px; --sh-card:0 3px 0 #6B4A1F; --fw-title:700; --ls-title:0;
+    --thumb-bg:#FFE9A8;
+  }
+  /* ── 島嶼森林 ── */
+  body[data-theme="isle"]{
+    --bg:#FAF3E0; --card:#FFFDF7; --ink:#5A4632; --sub:#9A8770; --line:#E4D7BC;
+    --accent:#4F9333; --action:#7BC043; --action-ink:#FFFFFF;
+    --hdr-bg:linear-gradient(180deg,#93CE6E,#66AC46); --hdr-ink:#FFFFFF;
+    --hdr-btn:rgba(255,255,255,.22);
+    --hdr-shadow:none; --hdr-tshadow:0 1px 2px rgba(60,90,40,.35);
+    --r-card:22px; --r-chip:999px; --r-thumb:16px; --r-btn:999px; --r-sheet:26px;
+    --bw:1.5px; --sh-card:0 3px 10px rgba(90,70,50,.13); --fw-title:700; --ls-title:0;
+    --thumb-bg:#DCEBC8;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Heiti TC",sans-serif;
+    font-size:16px; line-height:1.5;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
+
+  header{
+    position:sticky; top:0; z-index:20; background:var(--hdr-bg); color:var(--hdr-ink);
+    padding:calc(14px + env(safe-area-inset-top)) 16px 14px; box-shadow:var(--hdr-shadow);
+  }
+  .h-row{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+  h1{margin:0; font-size:19px; font-weight:800; letter-spacing:var(--ls-title); text-shadow:var(--hdr-tshadow)}
+  .count{font-size:12px; opacity:.85; margin-top:3px}
+  .h-btns{display:flex; gap:7px; flex:0 0 auto}
+  .icon-btn{
+    background:var(--hdr-btn); border:0; color:var(--hdr-ink); font-size:15px;
+    font-family:inherit; font-weight:600; padding:9px 12px; border-radius:var(--r-btn); cursor:pointer;
+  }
+  .icon-btn:active{opacity:.7}
+  .search{
+    margin-top:12px; width:100%; border:0; border-radius:var(--r-btn); padding:11px 13px;
+    font-size:15px; font-family:inherit; background:#fff; color:var(--ink);
+  }
+  .search:focus{outline:2px solid var(--hdr-ink); outline-offset:1px}
+
+  .edge{position:absolute; left:0; right:0; display:none; pointer-events:none}
+  body[data-theme="brick"] .edge{display:block; bottom:0; height:7px; background:#FBD000; border-top:3px solid #201A14}
+  body[data-theme="volt"] .edge{
+    display:block; bottom:-11px; height:11px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M0 0h22L11 11z' fill='%23FFD43B'/%3E%3C/svg%3E");
+    background-size:22px 11px; background-repeat:repeat-x;
+  }
+  body[data-theme="isle"] .edge{
+    display:block; bottom:0; height:12px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='12'%3E%3Cpath d='M0 12h26V6C26 12 13 14 13 6 13 14 0 12 0 6z' fill='%23FAF3E0'/%3E%3C/svg%3E");
+    background-size:26px 12px; background-repeat:repeat-x;
+  }
+
+  .chips{display:flex; gap:8px; overflow-x:auto; padding:16px 16px 2px; scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto; border:var(--bw) solid var(--line); background:var(--card); color:var(--sub);
+    font-family:inherit; font-size:13px; font-weight:600; padding:6px 14px;
+    border-radius:var(--r-chip); cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+
+  main{padding:12px 16px 0}
+  .banner{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--accent); color:#fff; border-radius:var(--r-card);
+    padding:11px 13px; margin-bottom:12px; font-size:13px; font-weight:700;
+  }
+  .banner button{
+    flex:0 0 auto; background:#fff; color:var(--accent); border:0; border-radius:var(--r-btn);
+    padding:7px 15px; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;
+  }
+
+  .card{
+    display:flex; gap:11px; align-items:stretch; width:100%;
+    background:var(--card); border:var(--bw) solid var(--line); border-radius:var(--r-card);
+    padding:10px; margin-bottom:12px; box-shadow:var(--sh-card);
+    font-family:inherit; color:inherit; transition:transform .12s ease;
+  }
+  .card.tappable{cursor:pointer}
+  .card.tappable:active{transform:translateY(2px)}
+  .thumb{
+    position:relative; flex:0 0 112px; height:64px; border-radius:var(--r-thumb);
+    overflow:hidden; background:var(--thumb-bg);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .thumb .letter{font-size:24px; font-weight:800; color:#fff}
+  .play{position:absolute; inset:0; display:flex; align-items:center; justify-content:center}
+  .play span{
+    width:28px; height:28px; border-radius:50%; background:rgba(0,0,0,.55);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .play span::after{
+    content:""; margin-left:2px; border-left:9px solid #fff;
+    border-top:5.5px solid transparent; border-bottom:5.5px solid transparent;
+  }
+  body[data-theme="volt"] .play span{background:#E8503A}
+  body[data-theme="brick"] .play span{border-radius:3px; background:#201A14}
+
+  .meta{flex:1; min-width:0; display:flex; flex-direction:column; justify-content:center; gap:2px}
+  .tag{font-size:11px; color:var(--accent); font-weight:800; letter-spacing:.4px}
+  .title{font-size:15px; font-weight:var(--fw-title); line-height:1.35}
+  .note{font-size:12px; color:var(--sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+  .row-btn{
+    flex:0 0 auto; align-self:center; background:transparent; color:var(--accent);
+    border:var(--bw) solid var(--accent); border-radius:var(--r-btn);
+    font-family:inherit; font-size:12px; font-weight:800; padding:7px 11px; cursor:pointer;
+  }
+  .row-btn:active{background:var(--accent); color:#fff}
+  .sortbtns{flex:0 0 auto; align-self:center; display:flex; flex-direction:column; gap:5px}
+  .sortbtn{
+    width:38px; height:29px; background:var(--card); color:var(--ink);
+    border:var(--bw) solid var(--line); border-radius:var(--r-btn);
+    font-family:inherit; font-size:14px; cursor:pointer; padding:0;
+  }
+  .sortbtn:disabled{opacity:.3}
+
+  .empty{
+    text-align:center; color:var(--sub); font-size:14px; padding:52px 24px;
+    border:var(--bw) dashed var(--line); border-radius:var(--r-card); background:var(--card);
+  }
+  .empty b{display:block; color:var(--ink); font-size:15px; margin-bottom:6px}
+
+  .fab{
+    position:fixed; right:18px; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:30;
+    background:var(--action); color:var(--action-ink); border:var(--bw) solid var(--line);
+    border-radius:var(--r-btn); font-family:inherit; font-size:15px; font-weight:700;
+    padding:13px 20px; box-shadow:var(--sh-card); cursor:pointer;
+  }
+  .fab:active{transform:translateY(2px)}
+
+  footer{
+    position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--bg);
+    border-top:1px solid var(--line); text-align:center;
+    font-size:11px; color:var(--sub); padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  }
+
+  .sheet-bg{position:fixed; inset:0; z-index:40; background:rgba(17,24,39,.5); display:none; align-items:flex-end}
+  .sheet-bg.open{display:flex}
+  .sheet{
+    background:var(--card); color:var(--ink); width:100%; max-height:92vh; overflow-y:auto;
+    border:var(--bw) solid var(--line); border-bottom:0;
+    border-radius:var(--r-sheet) var(--r-sheet) 0 0;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom)); animation:up .2s ease;
+  }
+  @keyframes up{from{transform:translateY(24px)}to{transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){.sheet{animation:none} .card,.fab{transition:none}}
+  .sheet h2{margin:0 0 6px; font-size:17px; font-weight:800}
+  label{display:block; font-size:13px; color:var(--sub); margin:12px 0 5px; font-weight:700}
+  input[type=text],textarea{
+    width:100%; border:var(--bw) solid var(--line); border-radius:var(--r-btn);
+    padding:11px 12px; font-size:16px; font-family:inherit; color:var(--ink); background:#fff;
+  }
+  input[type=text]:focus,textarea:focus{outline:2px solid var(--accent)}
+  .hint{font-size:12px; color:var(--sub); margin-top:5px; line-height:1.45}
+  .btn-row{display:flex; gap:10px; margin-top:20px}
+  .btn{
+    flex:1; border:var(--bw) solid var(--line); border-radius:var(--r-btn); padding:13px;
+    font-size:15px; font-weight:700; font-family:inherit; cursor:pointer;
+    background:var(--card); color:var(--ink);
+  }
+  .btn-save{background:var(--action); color:var(--action-ink)}
+  .btn-del{color:#C62828; border-color:#C62828; flex:0 0 82px}
+  .tool-row{display:flex; gap:10px; margin-top:8px}
+  .tool-row .btn{font-size:14px}
+
+  .m-row{
+    display:flex; align-items:center; gap:12px; width:100%;
+    background:var(--card); border:var(--bw) solid var(--line); border-radius:var(--r-card);
+    padding:13px; margin-bottom:10px; cursor:pointer; font-family:inherit; color:inherit;
+    font-size:15px; font-weight:700; text-align:left;
+  }
+  .m-row[aria-pressed="true"]{border-color:var(--accent); border-width:3px}
+  .m-ico{flex:0 0 auto; font-size:19px}
+  .m-txt{flex:1}
+  .m-txt small{display:block; font-size:12px; color:var(--sub); font-weight:600; margin-top:1px}
+  .m-on{font-size:12px; color:var(--accent); font-weight:800}
+  .sw{display:flex; gap:5px; flex:0 0 auto}
+  .sw i{width:20px; height:20px; border-radius:5px; display:block; border:1px solid rgba(0,0,0,.15)}
+
+  .cat-row{display:flex; align-items:center; gap:8px; margin-bottom:9px}
+  .cat-row input{flex:1; font-size:15px; padding:9px 11px}
+  .cat-n{flex:0 0 auto; font-size:12px; color:var(--sub); font-weight:700; min-width:34px; text-align:right}
+  .cat-x{
+    flex:0 0 auto; width:36px; height:36px; border:var(--bw) solid var(--line);
+    border-radius:var(--r-btn); background:var(--card); color:#C62828;
+    font-family:inherit; font-size:15px; cursor:pointer; padding:0;
+  }
+
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%); bottom:112px; z-index:60;
+    background:rgba(31,41,55,.94); color:#fff; font-size:14px;
+    padding:11px 18px; border-radius:8px; opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .toast.show{opacity:1}
+</style>
+</head>
+<body data-theme="default">
+
+<header>
+  <div class="h-row">
+    <div>
+      <h1>教學影片清單</h1>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="h-btns">
+      <button class="icon-btn" id="btnTheme" aria-label="換主題">🎨</button>
+      <button class="icon-btn" id="btnMenu" aria-label="設定">⚙</button>
+    </div>
+  </div>
+  <input type="text" class="search" id="search" placeholder="搜尋影片名稱或分類" autocomplete="off">
+  <div class="edge"></div>
+</header>
+
+<div class="chips" id="chips"></div>
+<main id="list"></main>
+
+<button class="fab" id="btnAdd">＋ 新增影片</button>
+<footer>資材業務課　394　製作</footer>
+
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY_DATA = "sbm_video_list_v2", KEY_THEME = "sbm_video_theme_v1";
+
+  var THEMES = [
+    {id:"default", name:"標準藍",   sw:["#1565C0","#2E7D32","#F5F7FA"]},
+    {id:"brick",   name:"磚紅金幣", sw:["#C84C0C","#FBD000","#5C94FC"]},
+    {id:"volt",    name:"電氣黃",   sw:["#FFD43B","#E8503A","#6B4A1F"]},
+    {id:"isle",    name:"島嶼森林", sw:["#7BC043","#C89B6C","#FAF3E0"]}
+  ];
+
+  // ── 預設清單：換成你們自己的連結就好 ──────────────────
+  var SEED = {
+    cats:["前置價查詢","料號查詢","在庫扣料","訂單歸檔"],
+    items:[
+      {id:"s1", cat:"前置價查詢", title:"單筆查詢與批次跨年比對", url:"https://www.youtube.com/watch?v=dQw4w9WgXcQ", note:"含文件號修正表用法", thumb:""},
+      {id:"s2", cat:"料號查詢",   title:"BOM 批次帶料號操作",   url:"https://youtu.be/dQw4w9WgXcQ",             note:"市購／加工／鈑金分頁輸出", thumb:""},
+      {id:"s3", cat:"在庫扣料",   title:"交貨表扣庫存流程",     url:"https://www.youtube.com/watch?v=dQw4w9WgXcQ", note:"xls 與 xlsx 都支援", thumb:""},
+      {id:"s4", cat:"訂單歸檔",   title:"PDF 訂單自動歸檔",     url:"https://www.youtube.com/watch?v=dQw4w9WgXcQ", note:"廠商名單維護在第二頁", thumb:""}
+    ]
+  };
+
+  var items = [], cats = [], theme = "default";
+  var filterCat = "全部", keyword = "", sortMode = false, memoryOnly = false;
+
+  // ── 儲存 ───────────────────────────────────────────
+  function normalize(o){
+    var src = Array.isArray(o) ? {items:o, cats:[]} : (o || {});
+    items = (src.items || []).map(function(d,i){
+      return {
+        id: d.id || ("v" + Date.now() + i), cat: d.cat || "",
+        title: d.title || "(未命名)", url: d.url || "",
+        note: d.note || "", thumb: d.thumb || ""
+      };
+    });
+    cats = (src.cats || []).filter(function(c){ return c; });
+  }
+  function boot(){
+    try{
+      var raw = localStorage.getItem(KEY_DATA);
+      normalize(raw ? JSON.parse(raw) : SEED);
+      var t = localStorage.getItem(KEY_THEME);
+      if(t && THEMES.some(function(x){ return x.id === t; })) theme = t;
+    }catch(e){ memoryOnly = true; normalize(SEED); }
+    applyTheme();
+  }
+  function save(){
+    try{ localStorage.setItem(KEY_DATA, JSON.stringify({items:items, cats:cats})); }
+    catch(e){ memoryOnly = true; toast("這個環境不能存檔，重新整理會還原"); }
+    render();
+  }
+  function applyTheme(){
+    document.body.setAttribute("data-theme", theme);
+    try{ localStorage.setItem(KEY_THEME, theme); }catch(e){}
+  }
+
+  // ── 分類 ───────────────────────────────────────────
+  function usedCats(){
+    var seen = {}, out = [];
+    items.forEach(function(it){ if(it.cat) seen[it.cat] = (seen[it.cat]||0) + 1; });
+    cats.forEach(function(c){ if(seen[c]){ out.push(c); seen[c] = 0; } });
+    items.forEach(function(it){ if(it.cat && seen[it.cat]){ out.push(it.cat); seen[it.cat] = 0; } });
+    return out;
+  }
+  function countOf(c){
+    var n = 0;
+    items.forEach(function(it){ if(it.cat === c) n++; });
+    return n;
+  }
+
+  // ── 縮圖 ───────────────────────────────────────────
+  function ytId(url){
+    var m = String(url).match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : null;
+  }
+  function thumbOf(it){
+    if(it.thumb) return it.thumb;
+    var id = ytId(it.url);
+    return id ? "https://img.youtube.com/vi/" + id + "/hqdefault.jpg" : null;
+  }
+  var PALETTE = ["#1565C0","#2E7D32","#00838F","#5E35B1","#AD1457","#EF6C00","#37474F"];
+  function colorOf(text){
+    var h = 0, s = String(text || "?");
+    for(var i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) % 9973;
+    return PALETTE[h % PALETTE.length];
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.className = "toast show";
+    setTimeout(function(){ t.className = "toast"; }, 2200);
+  }
+
+  // ── 列表 ───────────────────────────────────────────
+  function visible(){
+    var k = keyword.trim().toLowerCase();
+    return items.filter(function(it){
+      if(filterCat !== "全部" && it.cat !== filterCat) return false;
+      if(!k) return true;
+      return (it.title + " " + it.cat + " " + (it.note||"")).toLowerCase().indexOf(k) > -1;
+    });
+  }
+  function renderChips(){
+    var box = document.getElementById("chips");
+    box.innerHTML = "";
+    if(sortMode) return;
+    var list = ["全部"].concat(usedCats());
+    if(list.indexOf(filterCat) < 0) filterCat = "全部";
+    list.forEach(function(c){
+      var b = document.createElement("button");
+      b.className = "chip"; b.textContent = c;
+      b.setAttribute("aria-pressed", c === filterCat ? "true" : "false");
+      b.onclick = function(){ filterCat = c; render(); };
+      box.appendChild(b);
+    });
+  }
+  function renderList(){
+    var box = document.getElementById("list");
+    box.innerHTML = "";
+    document.getElementById("count").textContent =
+      "共 " + items.length + " 支影片" + (memoryOnly ? "（此環境不存檔）" : "");
+
+    if(sortMode){
+      var bn = document.createElement("div");
+      bn.className = "banner";
+      bn.innerHTML = '<span>排序模式：用 ▲▼ 調整先後</span><button id="sortDone">完成</button>';
+      box.appendChild(bn);
+      bn.querySelector("#sortDone").onclick = function(){ sortMode = false; render(); };
+    }
+
+    var rows = sortMode ? items.slice() : visible();
+    if(!rows.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.innerHTML = items.length
+        ? "<b>沒有符合的影片</b>換個關鍵字，或點上面的「全部」。"
+        : "<b>清單還是空的</b>點右下角「＋ 新增影片」，貼上連結就會自動生出縮圖。";
+      box.appendChild(e);
+      return;
+    }
+
+    rows.forEach(function(it, idx){
+      var card = document.createElement("div");
+      card.className = "card" + (sortMode ? "" : " tappable");
+      var src = thumbOf(it);
+      var thumbHtml = src
+        ? '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+        : '<span class="letter">' + esc((it.title || "?").charAt(0)) + '</span>';
+
+      card.innerHTML =
+        '<div class="thumb"' + (src ? '' : ' style="background:' + colorOf(it.title) + '"') + '>' +
+          thumbHtml + '<span class="play"><span></span></span></div>' +
+        '<div class="meta">' +
+          (it.cat  ? '<div class="tag">'  + esc(it.cat)  + '</div>' : '') +
+          '<div class="title">' + esc(it.title) + '</div>' +
+          (it.note ? '<div class="note">' + esc(it.note) + '</div>' : '') +
+        '</div>' +
+        (sortMode
+          ? '<div class="sortbtns">' +
+              '<button class="sortbtn" data-up ' + (idx === 0 ? "disabled" : "") + '>▲</button>' +
+              '<button class="sortbtn" data-dn ' + (idx === rows.length-1 ? "disabled" : "") + '>▼</button>' +
+            '</div>'
+          : '<button class="row-btn">編輯</button>');
+
+      if(sortMode){
+        card.querySelector("[data-up]").onclick = function(){ move(idx, -1); };
+        card.querySelector("[data-dn]").onclick = function(){ move(idx,  1); };
+      }else{
+        card.onclick = function(){
+          if(!it.url){ toast("這一筆還沒填連結"); return; }
+          window.open(it.url, "_blank", "noopener");
+        };
+        card.querySelector(".row-btn").onclick = function(ev){ ev.stopPropagation(); openForm(it); };
+      }
+      box.appendChild(card);
+    });
+  }
+  function move(i, d){
+    var j = i + d;
+    if(j < 0 || j >= items.length) return;
+    var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+    save();
+  }
+  function render(){ renderChips(); renderList(); }
+
+  // ── 面板 ───────────────────────────────────────────
+  var bg = document.getElementById("sheetBg"), sheet = document.getElementById("sheet");
+  function closeSheet(){ bg.className = "sheet-bg"; sheet.innerHTML = ""; }
+  bg.onclick = function(e){ if(e.target === bg) closeSheet(); };
+
+  function openForm(item){
+    var isNew = !item;
+    var it = item || {id:"", cat:"", title:"", url:"", note:"", thumb:""};
+    var list = usedCats();
+
+    sheet.innerHTML =
+      '<h2>' + (isNew ? "新增影片" : "編輯影片") + '</h2>' +
+      '<label for="f-url">影片連結</label>' +
+      '<input type="text" id="f-url" inputmode="url" placeholder="貼上網址" value="' + esc(it.url) + '">' +
+      '<div class="hint">YouTube 連結會自動抓縮圖，其他網址用色塊代替。</div>' +
+      '<label for="f-title">影片名稱</label>' +
+      '<input type="text" id="f-title" value="' + esc(it.title) + '">' +
+      '<label for="f-cat">分類</label>' +
+      '<input type="text" id="f-cat" list="catlist" placeholder="例如：前置價查詢" value="' + esc(it.cat) + '">' +
+      '<datalist id="catlist">' + list.map(function(c){ return '<option value="' + esc(c) + '">'; }).join("") + '</datalist>' +
+      '<label for="f-note">補充說明（選填）</label>' +
+      '<input type="text" id="f-note" value="' + esc(it.note) + '">' +
+      '<label for="f-thumb">自訂縮圖網址（選填）</label>' +
+      '<input type="text" id="f-thumb" inputmode="url" value="' + esc(it.thumb) + '">' +
+      '<div class="btn-row">' +
+        (isNew ? "" : '<button class="btn btn-del" id="f-del">刪除</button>') +
+        '<button class="btn" id="f-cancel">取消</button>' +
+        '<button class="btn btn-save" id="f-save">儲存</button></div>';
+
+    bg.className = "sheet-bg open";
+    document.getElementById("f-cancel").onclick = closeSheet;
+    document.getElementById("f-save").onclick = function(){
+      var url = document.getElementById("f-url").value.trim();
+      var title = document.getElementById("f-title").value.trim();
+      if(!url){ toast("請先貼上影片連結"); return; }
+      if(!title){ toast("請填影片名稱"); return; }
+      var cat = document.getElementById("f-cat").value.trim();
+      var rec = {
+        id: it.id || ("v" + Date.now()), cat: cat, title: title, url: url,
+        note: document.getElementById("f-note").value.trim(),
+        thumb: document.getElementById("f-thumb").value.trim()
+      };
+      if(cat && cats.indexOf(cat) < 0) cats.push(cat);
+      if(isNew){ items.unshift(rec); }
+      else{ for(var i=0;i<items.length;i++){ if(items[i].id === it.id){ items[i] = rec; break; } } }
+      closeSheet(); save(); toast(isNew ? "已新增" : "已更新");
+    };
+    if(!isNew){
+      document.getElementById("f-del").onclick = function(){
+        if(!confirm("刪除「" + it.title + "」？")) return;
+        items = items.filter(function(d){ return d.id !== it.id; });
+        closeSheet(); save(); toast("已刪除");
+      };
+    }
+  }
+
+  // ── 分類管理 ───────────────────────────────────────
+  function openCats(){
+    var list = usedCats();
+    var html = '<h2>分類管理</h2>' +
+      '<div class="hint">改名字會套用到該分類底下所有影片。刪除分類不會刪影片，只是把它們變成未分類。</div>';
+    if(!list.length){
+      html += '<div class="hint" style="margin-top:16px">目前還沒有任何分類。在新增或編輯影片時填「分類」就會出現在這裡。</div>';
+    }else{
+      html += '<div style="margin-top:14px">';
+      list.forEach(function(c, i){
+        html += '<div class="cat-row">' +
+          '<button class="sortbtn" data-cup="' + i + '" ' + (i===0 ? "disabled" : "") + '>▲</button>' +
+          '<input type="text" data-old="' + esc(c) + '" value="' + esc(c) + '">' +
+          '<span class="cat-n">' + countOf(c) + ' 支</span>' +
+          '<button class="cat-x" data-del="' + esc(c) + '" aria-label="刪除分類">✕</button>' +
+        '</div>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="btn-row">' +
+      '<button class="btn" id="c-close">關閉</button>' +
+      (list.length ? '<button class="btn btn-save" id="c-save">儲存改名</button>' : '') +
+    '</div>';
+
+    sheet.innerHTML = html;
+    bg.className = "sheet-bg open";
+    document.getElementById("c-close").onclick = closeSheet;
+
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-cup]"), function(b){
+      b.onclick = function(){
+        var i = parseInt(b.getAttribute("data-cup"), 10);
+        var order = usedCats();
+        var tmp = order[i-1]; order[i-1] = order[i]; order[i] = tmp;
+        cats = order;
+        save(); openCats();
+      };
+    });
+    Array.prototype.forEach.call(sheet.querySelectorAll("[data-del]"), function(b){
+      b.onclick = function(){
+        var c = b.getAttribute("data-del");
+        if(!confirm("刪除分類「" + c + "」？\n底下 " + countOf(c) + " 支影片會變成未分類。")) return;
+        items.forEach(function(it){ if(it.cat === c) it.cat = ""; });
+        cats = cats.filter(function(x){ return x !== c; });
+        if(filterCat === c) filterCat = "全部";
+        save(); openCats(); toast("已刪除分類");
+      };
+    });
+    var sb = document.getElementById("c-save");
+    if(sb){
+      sb.onclick = function(){
+        var order = [];
+        Array.prototype.forEach.call(sheet.querySelectorAll("input[data-old]"), function(inp){
+          var oldName = inp.getAttribute("data-old");
+          var newName = inp.value.trim();
+          if(!newName){ newName = oldName; }
+          if(newName !== oldName){
+            items.forEach(function(it){ if(it.cat === oldName) it.cat = newName; });
+          }
+          if(order.indexOf(newName) < 0) order.push(newName);
+        });
+        cats = order;
+        closeSheet(); save(); toast("分類已更新");
+      };
+    }
+  }
+
+  // ── 主題 ───────────────────────────────────────────
+  function openTheme(){
+    var html = '<h2>版面主題</h2>';
+    THEMES.forEach(function(t){
+      html += '<button class="m-row" data-t="' + t.id + '" aria-pressed="' + (t.id === theme) + '">' +
+        '<span class="sw">' + t.sw.map(function(c){ return '<i style="background:' + c + '"></i>'; }).join("") + '</span>' +
+        '<span class="m-txt">' + t.name + '</span>' +
+        (t.id === theme ? '<span class="m-on">使用中</span>' : '') + '</button>';
+    });
+    html += '<div class="btn-row"><button class="btn" id="th-close">關閉</button></div>';
+    sheet.innerHTML = html;
+    bg.className = "sheet-bg open";
+    document.getElementById("th-close").onclick = closeSheet;
+    Array.prototype.forEach.call(sheet.querySelectorAll(".m-row"), function(b){
+      b.onclick = function(){ theme = b.getAttribute("data-t"); applyTheme(); openTheme(); };
+    });
+  }
+
+  // ── 設定選單 ───────────────────────────────────────
+  function openMenu(){
+    sheet.innerHTML =
+      '<h2>設定</h2>' +
+      '<div style="margin-top:12px">' +
+      '<button class="m-row" id="m-sort"><span class="m-ico">↕</span>' +
+        '<span class="m-txt">調整影片順序<small>用 ▲▼ 搬動位置</small></span></button>' +
+      '<button class="m-row" id="m-cat"><span class="m-ico">🏷</span>' +
+        '<span class="m-txt">分類管理<small>改名、刪除、調整分類順序</small></span></button>' +
+      '<button class="m-row" id="m-io"><span class="m-ico">📤</span>' +
+        '<span class="m-txt">清單匯出／匯入<small>複製整份清單給同事</small></span></button>' +
+      '</div>' +
+      '<div class="btn-row"><button class="btn" id="m-close">關閉</button></div>';
+    bg.className = "sheet-bg open";
+    document.getElementById("m-close").onclick = closeSheet;
+    document.getElementById("m-sort").onclick = function(){
+      sortMode = true; filterCat = "全部"; keyword = "";
+      document.getElementById("search").value = "";
+      closeSheet(); render(); window.scrollTo(0,0);
+    };
+    document.getElementById("m-cat").onclick = openCats;
+    document.getElementById("m-io").onclick = openIO;
+  }
+
+  function openIO(){
+    sheet.innerHTML =
+      '<h2>清單匯出／匯入</h2>' +
+      '<div class="hint">把清單複製給同事，或貼上別人給你的清單。</div>' +
+      '<label for="t-json">清單內容（JSON）</label>' +
+      '<textarea id="t-json" rows="8"></textarea>' +
+      '<div class="tool-row">' +
+        '<button class="btn" id="t-copy">複製清單</button>' +
+        '<button class="btn" id="t-load">用貼上的內容取代</button></div>' +
+      '<div class="btn-row"><button class="btn" id="t-close">關閉</button></div>';
+    bg.className = "sheet-bg open";
+    var ta = document.getElementById("t-json");
+    ta.value = JSON.stringify({items:items, cats:cats}, null, 2);
+    document.getElementById("t-close").onclick = closeSheet;
+    document.getElementById("t-copy").onclick = function(){
+      ta.select();
+      try{
+        if(navigator.clipboard){ navigator.clipboard.writeText(ta.value); }
+        else{ document.execCommand("copy"); }
+        toast("已複製，可貼到訊息或郵件");
+      }catch(e){ toast("複製失敗，請手動長按選取"); }
+    };
+    document.getElementById("t-load").onclick = function(){
+      try{
+        var parsed = JSON.parse(ta.value);
+        if(!Array.isArray(parsed) && !Array.isArray(parsed.items)) throw new Error("format");
+        normalize(parsed);
+        filterCat = "全部";
+        closeSheet(); save(); toast("清單已取代");
+      }catch(e){ toast("格式不對，請確認是完整的 JSON"); }
+    };
+  }
+
+  document.getElementById("btnAdd").onclick   = function(){ openForm(null); };
+  document.getElementById("btnTheme").onclick = openTheme;
+  document.getElementById("btnMenu").onclick  = openMenu;
+  document.getElementById("search").oninput   = function(){
+    keyword = this.value;
+    if(sortMode){ sortMode = false; }
+    render();
+  };
+
+  boot(); render();
+})();
+</script>
+</body>
+</html>
